@@ -1,3 +1,13 @@
+:root {
+  /* Monster green theme: change these to recolor the whole site, player included */
+  --theme: #8fd400;       /* bars and accents */
+  --theme-on: #0b0b0b;    /* text on top of --theme */
+  --theme-ink: #2f6b00;   /* green text and links on light backgrounds */
+  --theme-visited: #5c6b3c; /* visited links */
+  --theme-light: #c9eb8e; /* table headers */
+  --theme-pale: #f3fbe4;  /* box backgrounds */
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -26,39 +36,56 @@ html, body {
 
 .side-mons.left { left: 8px; }
 .side-mons.right { right: 8px; }
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .side-mons { display: none; }
 }
 
 a {
-  color: #0000ee;
+  color: var(--theme-ink);
   text-decoration: underline;
 }
-a:visited { color: #551a8b; }
+a:visited { color: var(--theme-visited); }
 a:hover {
   color: #ff0000;
   text-decoration: underline overline;
 }
 a:active { color: #ff8000; }
 
-.wrap { width: 800px; margin: 0 auto; }
+.wrap { width: 920px; margin: 0 auto; }
 
 .header-bar {
-  background: #003399;
-  color: #fff;
+  background: var(--theme);
+  color: var(--theme-on);
   height: 96px;
   padding: 0 16px;
   vertical-align: middle;
   font-family: "Arial Black", Impact, sans-serif;
 }
 
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* the gif has 17px of blank rows at the bottom; pull them out so the art is centered */
+.header-inner img { display: block; margin-bottom: -17px; }
+
+/* same font as the title on blog.jaonoctus.dev */
+@font-face {
+  font-family: "Slackey";
+  src: url("../fonts/slackey.woff2") format("woff2");
+  font-display: swap;
+}
+
 .header-bar .title {
-  font-size: 28px;
-  letter-spacing: 2px;
+  font-family: "Slackey", "Comic Sans MS", "Chalkboard SE", fantasy;
+  font-size: 40px;
+  line-height: 1.2;
 }
 
 .nav-strip {
-  background: #82b3e5;
+  background: var(--theme-light);
   height: 26px;
   text-align: center;
   font-size: 10px;
@@ -68,8 +95,8 @@ a:active { color: #ff8000; }
 .content-bg { background: #fff; }
 
 .section-title {
-  background: #003399;
-  color: #fff;
+  background: var(--theme);
+  color: var(--theme-on);
   padding: 4px 8px;
   font-weight: bold;
   font-size: 12px;
@@ -83,7 +110,7 @@ a:active { color: #ff8000; }
 
 .tagline {
   font-style: italic;
-  color: #003399;
+  color: var(--theme-ink);
 }
 
 .stats {
@@ -103,6 +130,10 @@ a:active { color: #ff8000; }
   cursor: pointer;
   text-shadow: 0 0 1px currentColor;
 }
+
+/* plain digits in black; the rainbow parts keep their own colors */
+.pgp-fp,
+.pgp-fp:visited { color: #000; }
 
 .pgp-fp:hover { background: #ffc; }
 
@@ -137,7 +168,7 @@ table.data th, table.data td {
 }
 
 table.data th {
-  background: #82b3e5;
+  background: var(--theme-light);
   font-weight: bold;
 }
 
@@ -154,10 +185,283 @@ table.data th {
 
 .interest-label {
   font-weight: bold;
-  color: #003399;
+  color: var(--theme-ink);
 }
 
 .about-prose {
   font-size: 12px;
   line-height: 1.5;
 }
+
+/* Retro pixel music player */
+@font-face {
+  font-family: "Silkscreen";
+  src: url("../fonts/silkscreen-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  src: url("../fonts/silkscreen-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.player {
+  --cream: #e6f5c8;
+  --ink: #141a0c;
+  --hot: var(--theme);
+  box-sizing: border-box;
+  /* fill the column without long song names being able to stretch it */
+  width: 0;
+  min-width: calc(100% - 5px);
+  margin: 12px 5px 5px 0; /* leaves room for the hard shadow */
+  padding: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 #26330f;
+  font-family: "Silkscreen", "Courier New", Courier, monospace;
+  text-transform: uppercase;
+}
+
+.player-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-screen {
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 110px;
+  height: 62px;
+  padding: 8px 10px;
+  position: relative;
+  overflow: hidden;
+  /* the song's pixel-art cover, set by the script */
+  background: var(--ink) center / cover no-repeat;
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
+
+/* dark veil over the cover so the screen stays dark and the bars stay readable */
+.player-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0.4;
+}
+
+/* equalizer columns built from 4px blocks; flat while nothing is playing */
+.player-screen i {
+  position: relative; /* above the veil */
+  flex: 1;
+  height: 4px;
+  background: repeating-linear-gradient(to top, var(--hot) 0 4px, transparent 4px 6px);
+}
+
+.player.playing .player-screen i {
+  animation-name: player-eq;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* once the bars follow the real sound, the script sets their heights */
+.player.live .player-screen i { animation: none; }
+
+@keyframes player-eq { to { height: var(--h); } }
+@media (prefers-reduced-motion: reduce) {
+  .player.playing .player-screen i { animation: none; height: var(--h); }
+}
+
+.player-info { flex: 1; min-width: 0; }
+
+.player-info div {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* fixed heights, so switching songs never changes the player's size */
+.player-info #player-song { height: 22px; font-size: 14px; font-weight: 700; line-height: 22px; }
+.player-info #player-artist,
+.player-info #player-time { height: 16px; line-height: 16px; }
+.player-info #player-time { color: var(--theme-ink); margin-top: 4px; }
+
+.player input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 8px 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.player input[type="range"]::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 6px;
+  background: linear-gradient(90deg, var(--hot) var(--p, 0%), var(--cream) var(--p, 0%));
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.player input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 14px;
+  margin-top: -6px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+.player input[type="range"]::-moz-range-track {
+  box-sizing: border-box;
+  height: 6px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.player input[type="range"]::-moz-range-progress { height: 2px; background: var(--hot); }
+
+.player input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 12px;
+  height: 14px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+.player-keys,
+.player-keys div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.player button {
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.player button:focus-visible { outline: 2px dashed var(--hot); outline-offset: 2px; }
+
+.player-keys button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+}
+
+.player-keys button:active { transform: translate(1px, 1px); }
+
+.player-keys svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.player-keys #player-play {
+  width: 58px;
+  background: var(--hot);
+  border: 2px solid var(--ink);
+}
+
+#player-play .pause,
+.player.playing #player-play .play { display: none; }
+.player.playing #player-play .pause { display: block; }
+
+/* volume: a slider, with one lit bar on the icon per 25% */
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player-volume #player-vol { width: 64px; margin: 0; }
+.player-volume rect { opacity: 0.25; }
+.player-volume[data-level="1"] rect:nth-child(-n + 1),
+.player-volume[data-level="2"] rect:nth-child(-n + 2),
+.player-volume[data-level="3"] rect:nth-child(-n + 3),
+.player-volume[data-level="4"] rect { opacity: 1; }
+
+.player-list {
+  position: relative;
+  max-height: 63px; /* three songs; the rest scroll */
+  margin: 10px 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* touch scrolling stays inside the list too */
+  /* always come to rest on whole rows */
+  scroll-snap-type: y mandatory;
+  scroll-padding: 4px;
+  list-style: none;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+/* chunky scrollbar that is always visible, so it is clear there are more songs */
+.player-list::-webkit-scrollbar { width: 8px; }
+.player-list::-webkit-scrollbar-track { border-left: 2px solid var(--ink); }
+.player-list::-webkit-scrollbar-thumb { background: var(--ink); }
+@supports not selector(::-webkit-scrollbar) {
+  .player-list { scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+}
+
+.player-list li { scroll-snap-align: start; }
+
+.player-list button {
+  display: block;
+  width: 100%;
+  height: 21px;
+  padding: 4px 6px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* pointing at a row slides a long name back and forth so all of it can be read */
+.player-list button:hover,
+.player-list button:focus-visible { text-overflow: clip; }
+
+.player-list button:hover span,
+.player-list button:focus-visible span {
+  display: inline-block;
+  text-decoration: underline;
+  animation: player-slide var(--time, 2s) ease-in-out infinite alternate;
+}
+
+@keyframes player-slide {
+  0%, 15% { transform: translateX(0); }
+  85%, 100% { transform: translateX(var(--shift, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-list button span { animation: none !important; }
+}
+.player-list button[aria-current="true"] { background: var(--ink); color: var(--cream); }

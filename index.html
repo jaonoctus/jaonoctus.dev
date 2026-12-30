@@ -5,7 +5,7 @@
   <base target="_blank">
   <title>jaonoctus - Backend Engineer</title>
   <meta name="description" content="João Dias (@jaonoctus) — Backend Engineer, Bitcoin/Lightning, Cypherpunk.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=29">
 </head>
 <body>
 <img class="side-mons left" src="images/gifs/mons.gif" alt="">
@@ -13,27 +13,28 @@
 <img class="side-mons right" src="images/gifs/mons.gif" alt="">
 <div class="wrap">
   <!-- HEADER -->
-  <table width="800" cellspacing="0" cellpadding="0" border="0">
+  <table width="920" cellspacing="0" cellpadding="0" border="0">
     <tr>
       <td class="header-bar">
-        <img src="images/gifs/myspace.png" alt="MySpace" style="vertical-align:middle;">
-        <img src="images/gifs/highsite3.gif" alt="" style="vertical-align:middle;float:right;">
+        <div class="header-inner">
+          <div class="title">@jaonoctus</div>
+          <img src="images/gifs/highsite3.gif" alt="">
+        </div>
       </td>
     </tr>
   </table>
   <!-- BODY (two-column table) -->
-  <table width="800" cellspacing="0" cellpadding="0" border="0" class="content-bg">
+  <table width="920" cellspacing="0" cellpadding="0" border="0" class="content-bg">
     <tr>
       <!-- profile column -->
-      <td width="275" valign="top" style="padding:10px;">
+      <td width="300" valign="top" style="padding:10px;">
         <!-- PROFILE BOX -->
         <div style="text-align:center;">
-          <img src="images/pfp.png" alt="João Dias" width="120" style="border:2px solid #003399;">
+          <img src="images/pfp.png" alt="João Dias" width="120" style="border:2px solid var(--theme);">
         </div>
         <div class="profile-name" style="text-align:center;margin-top:6px;">
           <img src="images/gifs/star4.gif" alt=""> João Dias <img src="images/gifs/star5.gif" alt="">
         </div>
-        <div style="text-align:center;font-size:10px;color:#666;">@jaonoctus</div>
         <div class="tagline" style="text-align:center;margin:6px 0;">
           <marquee behavior="alternate" scrollamount="3">"Cypherpunks Write Code."</marquee>
         </div>
@@ -47,7 +48,7 @@
              href="https://keyserver.ubuntu.com/pks/lookup?search=0x7B696A616F731337520B8A19D8F31505B581D617&amp;fingerprint=on&amp;op=index"
              title="look up on keyserver.ubuntu.com">0x7B69<span class="rainbow">6A616F</span>73<span class="rainbow">1337</span>520B8A19<span class="rainbow">D8F31505B581D617</span></a>
         </div>
-        <div style="margin-top:10px;border:1px solid #003399;padding:6px;background:#eef3fd;">
+        <div style="margin-top:10px;border:1px solid var(--theme);padding:6px;background:var(--theme-pale);">
           <div class="interest-label" style="margin-bottom:4px;">Contact Me</div>
           <div style="font-size:11px;line-height:1.7;">
             <img src="images/gifs/star1.gif" alt=""> <a href="mailto:jaonoctus@protonmail.com">Email</a><br>
@@ -55,6 +56,42 @@
             <img src="images/gifs/star4.gif" alt=""> <a href="https://linkedin.com/in/jaonoctus">LinkedIn</a><br>
             <img src="images/gifs/star6.gif" alt=""> <a href="https://x.com/jaonoctus">Twitter/X</a>
           </div>
+        </div>
+        <div class="player" id="player" role="region" aria-label="Music player">
+          <div class="player-head">
+            <div class="player-screen" aria-hidden="true"><i style="--h:22px;animation-duration:0.5s;animation-timing-function:steps(3)"></i><i style="--h:40px;animation-duration:0.7s;animation-timing-function:steps(6)"></i><i style="--h:34px;animation-duration:0.45s;animation-timing-function:steps(5)"></i><i style="--h:46px;animation-duration:0.8s;animation-timing-function:steps(7)"></i><i style="--h:28px;animation-duration:0.55s;animation-timing-function:steps(4)"></i><i style="--h:16px;animation-duration:0.4s;animation-timing-function:steps(2)"></i><i style="--h:34px;animation-duration:0.65s;animation-timing-function:steps(5)"></i><i style="--h:22px;animation-duration:0.5s;animation-timing-function:steps(3)"></i><i style="--h:40px;animation-duration:0.75s;animation-timing-function:steps(6)"></i><i style="--h:28px;animation-duration:0.6s;animation-timing-function:steps(4)"></i><i style="--h:46px;animation-duration:0.9s;animation-timing-function:steps(7)"></i><i style="--h:16px;animation-duration:0.45s;animation-timing-function:steps(2)"></i></div>
+            <div class="player-info">
+              <div id="player-song">Solo</div>
+              <div id="player-artist">RiveR</div>
+              <div id="player-time">00:00 / 00:00</div>
+            </div>
+          </div>
+          <input type="range" id="player-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+          <div class="player-keys">
+            <div>
+              <button type="button" id="player-prev" aria-label="Previous song">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM13 2v12L6 8z"/></svg>
+              </button>
+              <button type="button" id="player-play" aria-label="Play">
+                <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l9-6z"/></svg>
+                <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+              </button>
+              <button type="button" id="player-next" aria-label="Next song">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM3 2v12l7-6z"/></svg>
+              </button>
+            </div>
+            <label class="player-volume" id="player-volume">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="11" width="3" height="4"/><rect x="5" y="8" width="3" height="7"/><rect x="9" y="5" width="3" height="10"/><rect x="13" y="2" width="3" height="13"/></svg>
+              <input type="range" id="player-vol" min="0" max="100" step="1" value="25" aria-label="Volume">
+            </label>
+          </div>
+          <ol class="player-list" id="player-list">
+            <li><button type="button" data-src="audio/river-solo.mp3" data-cover="images/covers/river-solo.png" data-title="Solo" data-artist="RiveR" aria-current="true"><span>RiveR - Solo.mp3</span></button></li>
+            <li><button type="button" data-src="audio/009-sound-system-dreamscape.mp3" data-cover="images/covers/009-sound-system-dreamscape.png" data-title="Dreamscape" data-artist="009 Sound System"><span>009 Sound System - Dreamscape.mp3</span></button></li>
+            <li><button type="button" data-src="audio/klaus-badelt-hes-a-pirate.mp3" data-cover="images/covers/klaus-badelt-hes-a-pirate.png" data-title="He's a Pirate" data-artist="Klaus Badelt"><span>Klaus Badelt - He's a Pirate.mp3</span></button></li>
+            <li><button type="button" data-src="audio/csgo-main-theme.mp3" data-cover="images/covers/csgo-main-theme.png" data-title="Main Theme" data-artist="CSGO"><span>CSGO - Main Theme.mp3</span></button></li>
+            <li><button type="button" data-src="audio/bf3-main-theme.mp3" data-cover="images/covers/bf3-main-theme.png" data-title="Main Theme" data-artist="BF3"><span>BF3 - Main Theme.mp3</span></button></li>
+          </ol>
         </div>
         <div class="banners-wall" style="text-align:center;margin-top:12px;border-top:1px dashed #999;padding-top:10px;">
           <img src="images/banners/got_html.gif" alt="">
@@ -78,7 +115,7 @@
       </td>
       <td width="20">&nbsp;</td>
       <!-- main column -->
-      <td width="505" valign="top" style="padding:30px 10px 10px 10px;">
+      <td width="600" valign="top" style="padding:30px 10px 10px 10px;">
         <!-- ABOUT -->
         <div class="section-title">About me</div>
         <div class="about-prose" style="padding:8px 4px;">
@@ -107,7 +144,7 @@ h/UM
 </pre>
           </p>
           <div style="text-align:center;margin-top:8px;">
-            <img src="images/cypherpunk.jpeg" alt="cypherpunk" style="max-width:100%;border:1px solid #003399;">
+            <img src="images/cypherpunk.jpeg" alt="cypherpunk" style="max-width:100%;border:1px solid var(--theme);">
           </div>
         </div>
         <!-- INTERESTS -->
@@ -115,9 +152,6 @@ h/UM
         <div style="padding:8px 4px;font-size:11px;line-height:1.6;">
           <div><span class="interest-label">General:</span>
             Freedom tech · sovereignty · open protocols · coffee · travel · code at night · drone · skateboard · go-kart racing · solving puzzles · gaming (Rocket League, Counter-Strike, Rust).
-          </div>
-          <div style="margin-top:6px;"><span class="interest-label">Song:</span>
-            <a href="#" id="song-link" target="_self">FitGirl_repack_tune.mp3</a>
           </div>
         </div>
         <div style="text-align:center;margin-top:8px;">
@@ -248,7 +282,7 @@ h/UM
          onclick='alert("⚠ INTERNET DETECTED\n\nA government agent is now aware of your browsing.\nPlease install Tor or accept your fate.")'>
   </div>
 </div>
-<audio id="bgm" src="audio/fitgirl_repack_tune.mp3" preload="auto"></audio>
+<audio id="bgm" src="audio/river-solo.mp3" preload="metadata"></audio>
 <script>
   (function () {
     // Tor Browser has no official detection API, so this is a heuristic based
@@ -264,16 +298,197 @@ h/UM
       document.getElementById('ie-banner').style.display = 'none';
     }
 
-    var audio = document.getElementById('bgm');
-    audio.volume = 0.2;
-    document.getElementById('song-link').addEventListener('click', function (e) {
-      e.preventDefault();
+    var $ = function (id) { return document.getElementById(id); };
+    var audio = $('bgm');
+    var player = $('player');
+    var play = $('player-play');
+    var seek = $('player-seek');
+    var vol = $('player-vol');
+    var list = $('player-list');
+    var tracks = Array.from(list.querySelectorAll('button'));
+    var current = 0;
+    var seeking = false;
+    var bars = Array.from(document.querySelectorAll('.player-screen i'));
+    // Frequency ranges for the bars, spaced so bass gets as much room as treble.
+    var edges = [1];
+    bars.forEach(function (bar, i) {
+      edges.push(Math.max(edges[i] + 1, Math.round(Math.pow(64, (i + 1) / bars.length))));
+    });
+    var context, analyser, gain, bins, frame;
+    var live = false;
+
+    function fmt(t) {
+      t = Math.floor(isFinite(t) ? t : 0);
+      return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+    }
+    // Paint the part of a slider to the left of its thumb.
+    function fill(slider) {
+      slider.style.setProperty('--p', (slider.max > 0 ? (slider.value / slider.max) * 100 : 0) + '%');
+    }
+    function render() {
+      var duration = isFinite(audio.duration) ? audio.duration : 0;
+      if (duration) seek.max = duration;
+      if (!seeking) seek.value = audio.currentTime;
+      fill(seek);
+      $('player-time').textContent = fmt(audio.currentTime) + ' / ' + fmt(duration);
+      player.classList.toggle('playing', !audio.paused);
+      if (live && !audio.paused && !frame) frame = requestAnimationFrame(draw);
+      if (live && audio.paused && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        bars.forEach(function (bar) { bar.style.height = ''; });
+      }
+      play.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
+    }
+    // Route the sound through an analyser so the equalizer follows the music.
+    // A page opened as a local file is not allowed to read its audio, and some
+    // visitors ask for less motion: both keep the simple canned animation.
+    function connect() {
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (context || !AudioContext || location.protocol === 'file:' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        context = new AudioContext();
+        analyser = context.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.6;
+        gain = context.createGain();
+        context.createMediaElementSource(audio).connect(analyser);
+        analyser.connect(gain);
+        gain.connect(context.destination);
+        bins = new Uint8Array(analyser.frequencyBinCount);
+        live = true;
+        // Volume moves to the gain node, so quiet playback doesn't shrink the bars.
+        audio.volume = 1;
+        setVolume();
+        player.classList.add('live');
+      } catch (e) {
+        live = false;
+      }
+    }
+    function draw() {
+      analyser.getByteFrequencyData(bins);
+      bars.forEach(function (bar, i) {
+        var sum = 0;
+        for (var b = edges[i]; b < edges[i + 1]; b++) sum += bins[b];
+        var level = sum / (edges[i + 1] - edges[i]) / 255;
+        // Ignore the steady hum at the bottom and exaggerate what is left, so the
+        // bars sit low and jump with the beat instead of staying near the top.
+        var punch = Math.pow(Math.max(0, level - 0.35) / 0.65, 1.5);
+        bar.style.height = 4 + 6 * Math.round(punch * 7) + 'px';
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    function start() {
+      connect();
+      if (context) context.resume();
+      audio.play().catch(render);
+    }
+    function setVolume() {
+      if (live) {
+        gain.gain.value = vol.value / 100;
+      } else {
+        audio.volume = vol.value / 100;
+      }
+      $('player-volume').dataset.level = Math.ceil(vol.value / 25);
+      fill(vol);
+    }
+    // Show the current song's title, artist and cover art.
+    function describe() {
+      var song = tracks[current].dataset;
+      var title = $('player-song');
+      title.textContent = song.title;
+      // Shrink a long title until it fits on its one line.
+      title.style.fontSize = '';
+      for (var size = 13; title.scrollWidth > title.clientWidth && size >= 10; size--) {
+        title.style.fontSize = size + 'px';
+      }
+      $('player-artist').textContent = song.artist;
+      document.querySelector('.player-screen').style.backgroundImage = 'url("' + song.cover + '")';
+    }
+    // Scroll the playlist (never the page) so the current song is in view.
+    function reveal() {
+      var row = tracks[current].parentNode;
+      var gap = tracks[0].parentNode.offsetTop; // the list's own padding
+      if (row.offsetTop - gap < list.scrollTop) {
+        list.scrollTop = row.offsetTop - gap;
+      } else if (row.offsetTop + row.offsetHeight + gap > list.scrollTop + list.clientHeight) {
+        list.scrollTop = row.offsetTop + row.offsetHeight + gap - list.clientHeight;
+      }
+    }
+    // A name too long for its row slides sideways while pointed at or focused.
+    // Work out how far it has to travel, and take longer for longer names.
+    function measure() {
+      var name = this.firstElementChild;
+      var hidden = Math.max(0, name.offsetWidth - (this.clientWidth - 12));
+      this.style.setProperty('--shift', -hidden + 'px');
+      this.style.setProperty('--time', Math.max(1.5, hidden / 25) + 's');
+    }
+    function load(index, autoplay) {
+      tracks[current].removeAttribute('aria-current');
+      current = (index + tracks.length) % tracks.length;
+      tracks[current].setAttribute('aria-current', 'true');
+      reveal();
+      describe();
+      seeking = false;
+      audio.src = tracks[current].dataset.src;
+      if (autoplay) start();
+      render();
+    }
+
+    ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'seeked']
+      .forEach(function (name) { audio.addEventListener(name, render); });
+
+    play.addEventListener('click', function () {
       if (audio.paused) {
-        audio.play();
+        start();
       } else {
         audio.pause();
       }
     });
+    $('player-prev').addEventListener('click', function () { load(current - 1, !audio.paused); });
+    $('player-next').addEventListener('click', function () { load(current + 1, !audio.paused); });
+    tracks.forEach(function (track, index) {
+      track.addEventListener('click', function () { load(index, true); });
+      track.addEventListener('mouseenter', measure);
+      track.addEventListener('focus', measure);
+      track.title = track.textContent;
+    });
+    // The wheel or trackpad moves the playlist one whole song per step, never
+    // part of a row. The page behind never scrolls while the pointer is on the list.
+    var wheel = 0;
+    var stepped = 0;
+    list.addEventListener('wheel', function (e) {
+      var direction = e.deltaY > 0 ? 1 : -1;
+      var limit = list.scrollHeight - list.clientHeight;
+      e.preventDefault();
+      if (!e.deltaY || (direction > 0 ? list.scrollTop >= limit : list.scrollTop <= 0)) return;
+      if (wheel * direction < 0) wheel = 0;
+      wheel += e.deltaMode ? e.deltaY * 20 : e.deltaY;
+      // Trackpads send many tiny moves: wait for a real push, and pace the steps.
+      if (Math.abs(wheel) < 20 || e.timeStamp - stepped < 120) return;
+      wheel = 0;
+      stepped = e.timeStamp;
+      var row = tracks[0].parentNode.offsetHeight;
+      list.scrollTop = Math.max(0, Math.min(limit, (Math.round(list.scrollTop / row) + direction) * row));
+    }, { passive: false });
+    // Advance through the playlist, stopping after the last song.
+    audio.addEventListener('ended', function () { load(current + 1, current + 1 < tracks.length); });
+    seek.addEventListener('input', function () {
+      seeking = true;
+      fill(seek);
+    });
+    seek.addEventListener('change', function () {
+      audio.currentTime = Number(seek.value);
+      seeking = false;
+    });
+    vol.addEventListener('input', setVolume);
+
+    describe();
+    setVolume();
+    render();
+    // Sizes change once the pixel font has loaded, so fit the title again.
+    if (document.fonts) document.fonts.ready.then(describe);
   })();
 </script>
 </body>
